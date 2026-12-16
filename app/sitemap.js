@@ -1,6 +1,7 @@
+import { getSiteUrl } from "@/lib/siteUrl";
+
 export default function sitemap() {
-  const baseUrl =
-    process.env.NEXTAUTH_URL || "https://kavya-labs-sand.vercel.app";
+  const baseUrl = getSiteUrl().origin;
 
   return [
     {

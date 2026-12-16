@@ -1,6 +1,7 @@
 import { Inter, JetBrains_Mono } from "next/font/google";
 import AuthProvider from "@/components/AuthProvider";
 import { seo } from "@/data/landingData";
+import { getSiteUrl } from "@/lib/siteUrl";
 import "./globals.css";
 
 const inter = Inter({
@@ -16,9 +17,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata = {
-  metadataBase: new URL(
-    process.env.NEXTAUTH_URL || "https://kavya-labs-sand.vercel.app"
-  ),
+  metadataBase: getSiteUrl(),
   title: seo.title,
   description: seo.description,
   keywords: seo.keywords,
