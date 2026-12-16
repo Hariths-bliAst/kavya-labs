@@ -1,4 +1,5 @@
 import { Inter, JetBrains_Mono } from "next/font/google";
+import AuthProvider from "@/components/AuthProvider";
 import { seo } from "@/data/landingData";
 import "./globals.css";
 
@@ -15,6 +16,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata = {
+  metadataBase: new URL(
+    process.env.NEXTAUTH_URL || "https://kavya-labs-sand.vercel.app"
+  ),
   title: seo.title,
   description: seo.description,
   keywords: seo.keywords,
@@ -29,7 +33,7 @@ export default function RootLayout({ children }) {
       className={`${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen overflow-x-hidden bg-white font-sans text-slate-900 antialiased selection:bg-indigo-500/20 selection:text-indigo-900">
-        {children}
+        <AuthProvider>{children}</AuthProvider>
       </body>
     </html>
   );
