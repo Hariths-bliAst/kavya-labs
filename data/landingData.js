@@ -48,12 +48,6 @@ export const navigation = {
     { label: "Security", href: "#security" },
     { label: "Contact", href: "#contact" },
   ],
-  signInPlaceholder: {
-    label: "Sign In",
-    badge: "Coming Week 2",
-    tooltip:
-      "User authentication (NextAuth + Google OAuth) is scheduled for Week 2.",
-  },
   primaryCta: {
     label: "Request Early Access",
     targetId: "early-access",
@@ -237,9 +231,9 @@ export const securitySection = {
         "Configure regional vector storage and routing across Mumbai (ap-south-1), Singapore, or US regions to match compliance mandates.",
     },
     {
-      title: "Role-Based Access Foundations",
+      title: "Encrypted in Transit & at Rest",
       description:
-        "Built cleanly for OAuth identity and admin audit controls launching in upcoming milestones—without re-architecting your workflows.",
+        "Every document chunk, retrieval query, and workflow trace is protected with TLS 1.3 and AES-256 encryption across isolated workspace namespaces.",
     },
   ],
 };
@@ -337,11 +331,11 @@ export const footer = {
       sections: [
         {
           heading: "1. Early-Access Preview Scope",
-          body: "This website presents the Week 1 public preview of Kavya Labs. Interactive workflow demos shown on the landing page use representative sample data for evaluation and investor demonstration purposes.",
+          body: "This website presents the public early-access preview of Kavya Labs. Interactive workflow demos shown on the landing page use representative sample data for evaluation and investor demonstration purposes.",
         },
         {
           heading: "2. Acceptable Use",
-          body: "Visitors agree not to automate abusive submissions, attempt unauthorized access to unreleased preview endpoints, or misrepresent affiliation with Kavya Labs.",
+          body: "Visitors agree not to automate abusive submissions, attempt unauthorized access to platform services, or misrepresent affiliation with Kavya Labs.",
         },
         {
           heading: "3. Governing Jurisdiction",

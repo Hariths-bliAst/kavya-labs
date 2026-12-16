@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Menu, X, ArrowRight, Lock } from "lucide-react";
+import { Menu, X, ArrowRight } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
 import { navigation } from "@/data/landingData";
 
@@ -76,20 +76,6 @@ export default function Navbar() {
         <div className="hidden items-center gap-3 md:flex">
           <button
             type="button"
-            disabled
-            aria-disabled="true"
-            title={navigation.signInPlaceholder.tooltip}
-            className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-400"
-          >
-            <Lock className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
-            <span>{navigation.signInPlaceholder.label}</span>
-            <span className="rounded bg-indigo-500/20 px-1.5 py-0.5 font-mono text-[10px] text-indigo-300">
-              {navigation.signInPlaceholder.badge}
-            </span>
-          </button>
-
-          <button
-            type="button"
             onClick={handleEarlyAccessClick}
             className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-500 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-indigo-500/25 transition hover:bg-indigo-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
           >
@@ -157,23 +143,7 @@ export default function Navbar() {
               ))}
             </nav>
 
-            <div className="mt-5 flex flex-col gap-3 border-t border-white/10 pt-4">
-              <button
-                type="button"
-                disabled
-                aria-disabled="true"
-                title={navigation.signInPlaceholder.tooltip}
-                className="inline-flex w-full cursor-not-allowed items-center justify-between rounded-lg border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm font-medium text-slate-400"
-              >
-                <span className="inline-flex items-center gap-2">
-                  <Lock className="h-4 w-4" aria-hidden="true" />
-                  {navigation.signInPlaceholder.label}
-                </span>
-                <span className="rounded bg-indigo-500/20 px-2 py-0.5 font-mono text-xs text-indigo-300">
-                  {navigation.signInPlaceholder.badge}
-                </span>
-              </button>
-
+            <div className="mt-5 border-t border-white/10 pt-4">
               <button
                 type="button"
                 onClick={handleEarlyAccessClick}

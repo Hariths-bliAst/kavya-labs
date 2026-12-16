@@ -26,7 +26,7 @@ Because the initial client brief specified *"Week 1: landing page (Hero, feature
 | :--- | :--- |
 | **Product Positioning** | Grounded AI workflow automation platform for teams, built in Bengaluru, India (`Kavya Labs`). |
 | **Primary CTA Behavior** | Interactive early-access waitlist email capture on the Hero with strict client-side validation (empty + format checks), loading state, confirmation banner, and reset action; ready to wire to a database/API route in Week 2–3. |
-| **Navbar Auth Placeholder** | Renders a disabled `Sign In` pill labeled **`Coming Week 2`** with a status tooltip rather than a broken link or premature login form. |
+| **Clean Layout Focus** | Public landing page omits login/sign-in UI and Week 2/3 feature previews so the client can review the Week 1 layout cleanly. |
 | **Language & Viewport Support** | English copy, responsive mobile-first layout verified across `375px` and `1440px` viewports with zero horizontal overflow. |
 | **Zero Dead Links (`404` Prevention)** | All navigation and footer links either smooth-scroll to verified section anchors (`#features`, `#how-it-works`, `#security`, `#investor-demo`, `#contact`) or open an accessible Legal modal (`Privacy Policy`, `Terms of Service`) dismissible via `Escape`, backdrop click, or close button. |
 | **Explicitly Out of Scope (Week 1)** | User login/signup screens, `next-auth` / Google OAuth logic, database schemas/migrations, and admin dashboard analytics (strictly reserved for Weeks 2 & 3). |
@@ -53,7 +53,7 @@ kavya-labs/
 │   └── page.js              # Public landing page composition (Week 1)
 ├── components/
 │   ├── BrandLogo.jsx        # Custom geometric SVG logo mark + wordmark
-│   ├── Navbar.jsx           # Sticky header, smooth-scroll links, Week 2 Sign In pill, Escape-ready mobile drawer
+│   ├── Navbar.jsx           # Sticky header, smooth-scroll links, early-access CTA, Escape-ready mobile drawer
 │   ├── Hero.jsx             # Positioning, validated waitlist form, interactive 3-tab Kavya Engine preview
 │   ├── Features.jsx         # 6-card capability grid + Security & Governance panel (#security)
 │   ├── HowItWorks.jsx       # 3-step execution flow + bottom investor-demo CTA banner
