@@ -1,6 +1,11 @@
 import { redirect } from "next/navigation";
 import LoginCard from "@/components/LoginCard";
-import { getSafeServerSession, isAuthConfigured } from "@/lib/authOptions";
+import {
+  getSafeServerSession,
+  isGoogleAuthConfigured,
+} from "@/lib/authOptions";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Sign In — Kavya Labs",
@@ -27,13 +32,13 @@ export default async function LoginPage({ searchParams }) {
   const params = await searchParams;
   const errorCode = typeof params?.error === "string" ? params.error : "";
   const callbackUrl = sanitizeCallbackUrl(params?.callbackUrl);
-  const authConfig = isAuthConfigured();
+  const isGoogleConfigured = isGoogleAuthConfigured();
 
   return (
     <LoginCard
       errorCode={errorCode}
       callbackUrl={callbackUrl}
-      authConfig={authConfig}
+      isGoogleConfigured={isGoogleConfigured}
     />
   );
 }

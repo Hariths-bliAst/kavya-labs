@@ -29,12 +29,7 @@ const AUTH_ERRORS = {
 export default function LoginCard({
   errorCode = "",
   callbackUrl = "/dashboard",
-  authConfig = {
-    googleConfigured: false,
-    dbConfigured: false,
-    secretConfigured: false,
-    isFullyConfigured: false,
-  },
+  isGoogleConfigured = false,
 }) {
   const [loading, setLoading] = useState(false);
   const [clientError, setClientError] = useState("");
@@ -47,7 +42,7 @@ export default function LoginCard({
   const handleGoogleSignIn = async () => {
     setClientError("");
 
-    if (!authConfig.isFullyConfigured) {
+    if (!isGoogleConfigured) {
       setClientError(
         "Google sign-in is not configured yet. Add DATABASE_URL, NEXTAUTH_SECRET, GOOGLE_CLIENT_ID, and GOOGLE_CLIENT_SECRET to .env.local or Vercel Project Settings."
       );
@@ -106,7 +101,7 @@ export default function LoginCard({
             </p>
           </div>
 
-          {!authConfig.isFullyConfigured && !activeError && (
+          {!isGoogleConfigured && !activeError && (
             <div
               role="status"
               className="mt-6 flex items-start gap-2.5 rounded-xl border border-amber-400/30 bg-amber-500/10 p-3.5 text-xs leading-relaxed text-amber-200"
